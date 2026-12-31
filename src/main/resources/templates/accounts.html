@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Accounts</title>
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro" />
+		<link
+			rel="stylesheet"
+			href="https://unpkg.com/spectre.css/dist/spectre.min.css" />
+		<link
+			rel="stylesheet"
+			href="https://unpkg.com/spectre.css/dist/spectre-exp.min.css" />
+		<link
+			rel="stylesheet"
+			href="https://unpkg.com/spectre.css/dist/spectre-icons.min.css" />
+	</head>
+
+	<body>
+		<header class="navbar bg-secondary">
+			<section class="navbar-section">
+				<ul class="nav">
+					<li class="nav-item">
+						<a class="btn btn-link text-primary" th:href="@{/home}">Home</a>
+					</li>
+				</ul>
+			</section>
+			<section class="navbar-section">
+				<ul class="nav">
+					<li class="nav-item active">
+						<a class="btn btn-link text-primary" th:href="@{/accounts}"
+							>Accounts</a
+						>
+					</li>
+				</ul>
+			</section>
+			<section class="navbar-section">
+				<ul class="nav">
+					<li class="nav-item">
+						<a class="btn btn-link text-primary" th:href="@{/transactions}"
+							>Transactions</a
+						>
+					</li>
+				</ul>
+			</section>
+			<section class="navbar-section">
+				<ul class="nav">
+					<li class="nav-item">
+						<a class="btn btn-link text-primary" th:href="@{/employees}"
+							>Employees</a
+						>
+					</li>
+				</ul>
+			</section>
+			<section class="navbar-section">
+				<ul class="nav">
+					<li class="nav-item">
+						<a class="btn btn-link text-primary" th:href="@{/customers}"
+							>Customers</a
+						>
+					</li>
+				</ul>
+			</section>
+			<section class="navbar-section">
+				<ul class="nav">
+					<li class="nav-item">
+						<a class="btn btn-link text-primary" th:href="@{/logout}">Logout</a>
+					</li>
+				</ul>
+			</section>
+		</header>
+		<div id="accounts">
+			<h1 class="text-center">Accounts</h1>
+		</div>
+		<div>
+			<a
+				class="btn"
+				href="new-account-options"
+				th:href="@{/accounts#new-account-options}"
+				>Create New Account</a
+			>
+		</div>
+		<div class="modal" id="new-account-options">
+			<a href="#accounts" class="modal-overlay" aria-label="Close"></a>
+			<div class="modal-container">
+				<div class="modal-header">
+					<a
+						href="#accounts"
+						class="btn btn-clear float-right"
+						aria-label="Close"></a>
+					<div class="modal-title h5">Add New Account: Customer Type</div>
+				</div>
+				<div class="modal-body">
+					<div class="content columns text-center">
+						<div class="column col-6">
+							<a class="btn btn-link" th:href="@{/accounts/new}"
+								>Existing Customer</a
+							>
+						</div>
+						<div class="column col-6">
+							<a class="btn btn-link" th:href="@{/customers/new}"
+								>New Customer</a
+							>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<a href="#accounts" class="btn btn-error">Cancel</a>
+				</div>
+			</div>
+		</div>
+		<div class="container">
+			<span class="chip">
+				<a th:href="@{/accounts/type/{type}(type='LOAN')}" class="btn btn-link"
+					>Loans</a
+				>
+			</span>
+			<span class="chip">
+				<a
+					th:href="@{/accounts/type/{type}(type='ACCOUNT')}"
+					class="btn btn-link"
+					>Accounts</a
+				>
+			</span>
+		</div>
+		<div class="columns">
+			<div
+				class="panel column col-4 col-sm-12 my-2"
+				th:each="account: ${accounts}">
+				<div class="panel-header text-center">
+					<div class="panel-title h5" th:text="${account.id}"></div>
+					<div
+						class="panel-subtitle"
+						th:text="'Customer ID: ' + ${account.customer.id}"></div>
+				</div>
+				<div class="divider"></div>
+				<div class="panel-body">
+					<div class="tile tile-centered">
+						<div class="tile-content">
+							<div class="tile-title text-bold">Available Balance:</div>
+							<div
+								class="tile-subtitle"
+								th:text="${#numbers.formatCurrency(account.availableBalance)}"></div>
+						</div>
+					</div>
+					<div class="tile tile-centered">
+						<div class="tile-content">
+							<div class="tile-title text-bold">Pending Balance:</div>
+							<div
+								class="tile-subtitle"
+								th:text="${#numbers.formatCurrency(account.pendingBalance)}"></div>
+						</div>
+					</div>
+					<div class="tile tile-centered">
+						<div class="tile-content">
+							<div class="tile-title text-bold">Account Opened on:</div>
+							<div
+								class="tile-subtitle"
+								th:text="${#dates.format(account.openDate, 'MM-dd-yyyy')}"></div>
+						</div>
+					</div>
+					<div class="tile tile-centered">
+						<div class="tile-content">
+							<div class="tile-title text-bold">Last Activity Date:</div>
+							<div
+								class="tile-subtitle"
+								th:text="${#dates.format(account.lastActivityDate, 'MM-dd-yyyy')}"></div>
+						</div>
+					</div>
+					<div class="tile tile-centered">
+						<div class="tile-content">
+							<div class="tile-title text-bold">Created at:</div>
+							<div class="tile-subtitle" th:text="${account.branch.name}"></div>
+						</div>
+					</div>
+					<div class="tile tile-centered">
+						<div class="tile-content">
+							<div class="tile-title text-bold">Employee ID:</div>
+							<div class="tile-subtitle" th:text="${account.employee.id}"></div>
+						</div>
+					</div>
+					<div class="tile tile-centered">
+						<div class="tile-content">
+							<div class="tile-title text-bold">Product:</div>
+							<div
+								class="tile-subtitle"
+								th:text="${account.product.name}"></div>
+						</div>
+					</div>
+				</div>
+				<div class="panel-footer">
+					<div class="btn-group">
+						<th:block th:switch="${account.status}">
+							<div th:case="'ACTIVE'" class="btn-group btn-group-block">
+								<a
+									class="btn"
+									th:href="@{/transactions/new/account/{account}(account=${account.id})}"
+									>Create Transaction</a
+								>
+								<a
+									class="btn btn-error"
+									th:href="@{/accounts/status/{id}(id=${account.id})}"
+									>Deactivate</a
+								>
+							</div>
+							<div th:case="'INACTIVE'" class="btn-group btn-group-block">
+								<a
+									class="btn disabled"
+									th:href="@{/transactions/new/account/{account}(account=${account.id})}"
+									>Create Transaction</a
+								>
+								<a
+									class="btn btn-success"
+									th:href="@{/accounts/status/{id}(id=${account.id})}"
+									>Activate</a
+								>
+							</div>
+						</th:block>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<footer th:insert="fragments/general.html :: footer"></footer>
+	</body>
+</html>
